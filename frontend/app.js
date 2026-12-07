@@ -1,4 +1,4 @@
-import {parseEdges,histogram,loadEvents} from './histogram.mjs';
+﻿import {parseEdges,histogram,loadEvents} from './histogram.js';
 const $ = id => document.getElementById(id);
 const format = new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
 const money = n => `${format.format(n)} ₽`;
@@ -22,3 +22,4 @@ $('settings').addEventListener('submit',e=>{e.preventDefault();try{edges=parseEd
 $('reset').addEventListener('click',()=>{$('edges').value=defaults;edges=parseEdges(defaults);$('error').textContent='';render();});
 async function refresh(){ $('reload').disabled=true;$('status').className='';$('status').textContent='Загрузка мероприятий…';try{prices=await loadEvents();render();$('status').textContent=`Данные получены из API · ${format.format(prices.length)} мероприятий`;}catch(err){$('status').className='fail';$('status').textContent=`Не удалось получить данные: ${err.message}. ${prices===null?'Проверьте готовность сервера.':'Показаны ранее загруженные данные.'} Нажмите «Обновить данные».`;if(prices===null)$('chart').textContent='Нет данных от сервера.';}finally{$('reload').disabled=false;}}
 $('reload').addEventListener('click',refresh);refresh();
+

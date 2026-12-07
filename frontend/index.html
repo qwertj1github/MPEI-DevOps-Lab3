@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Московская афиша — цены билетов</title><link rel="stylesheet" href="style.css"></head>
 <body><header><div class="shell top"><span class="brand">МОСКВА / АФИША</span><span class="tag">Лабораторная № 3 · Вариант 39</span></div></header>
 <main class="shell"><section class="intro"><div><p class="eyebrow">АНАЛИТИКА МЕРОПРИЯТИЙ</p><h1>Цены билетов</h1><p>Распределение мероприятий по стоимости одного билета. Настройте границы и сравните ценовые диапазоны.</p></div><button id="reload" class="secondary">Обновить данные</button></section>
@@ -6,4 +6,5 @@
 <section class="stats" aria-label="Сводка"><article><span>Мероприятий</span><strong id="total">—</strong></article><article><span>Средняя цена</span><strong id="mean">—</strong></article><article><span>Минимальная цена</span><strong id="min">—</strong></article><article><span>Максимальная цена</span><strong id="max">—</strong></article></section>
 <section class="panel"><h2>Настройки диапазонов</h2><form id="settings"><label for="edges">Границы цен, ₽</label><div class="controls"><input id="edges" value="500, 1000, 2000, 5000" required autocomplete="off" aria-describedby="hint"><button type="submit">Построить</button><button type="button" class="secondary" id="reset">Сбросить</button></div><p class="hint" id="hint">Введите от 1 до 12 целых положительных чисел через запятую, в порядке возрастания. Например: 500, 1000, 2000. Нижняя граница включается, верхняя — нет.</p><p id="error" role="alert" class="error"></p></form></section>
 <section class="panel"><div class="section-head"><div><h2>Гистограмма цен</h2><p class="hint">Высота столбца — количество мероприятий, не количество проданных билетов.</p></div><span class="tag">Все статусы</span></div><div id="chart" class="chart" aria-label="Распределение цен" role="img">Ожидание данных…</div><p id="empty" class="hint" hidden>В каталоге нет мероприятий.</p><div class="table-wrap"><table><thead><tr><th>Диапазон, ₽</th><th>Мероприятий</th><th>Доля</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<footer>Источник: Moscow Events API · <a href="/docs">Swagger API</a> · <a href="/health/ready">Проверка готовности</a></footer></main><script type="module" src="app.mjs"></script></body></html>
+<footer>Источник: Moscow Events API · <a href="/docs">Swagger API</a> · <a href="/health/ready">Проверка готовности</a></footer></main><script type="module" src="app.js"></script></body></html>
+
